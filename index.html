@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishi Connect · Home</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* minimal reset – only to remove default margins/paddings, does not alter structure */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e6f0da;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* main container */
+    .app-layout {
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.8rem 2rem 1rem 2rem;
+      background: #fefef7;
+      border-radius: 0 0 3rem 3rem;
+      box-shadow: 0 15px 30px -12px #43643b;
+    }
+
+    /* ----- TOP ROW: logo left, navigation right ----- */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.8rem;
+      width: 100%;
+    }
+
+    .logo-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-image {
+      background: #367a30;
+      width: 80px;
+      height: 80px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #fbffdb;
+      box-shadow: 0 12px 12px -8px #235f23;
+      overflow: hidden;
+    }
+
+    .logo-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      background: #ecfbe0;
+      padding: 0.8rem 1.9rem;
+      align-items: center;
+      border-radius: 60px;
+      border: 3px solid #9bc181;
+    }
+
+    .nav-bar a {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1a4f1a;
+      padding: 0.5rem 1rem;
+      text-align: center;
+      border-radius: 40px;
+      background: white;
+      border: 2px solid #9ec084;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-bar a:hover {
+      background: #d4f0bc;
+      transform: scale(1.05);
+    }
+
+    /* User display in navbar */
+    #userDisplay {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1a4f1a;
+      padding: 0.5rem 1rem;
+      background: #e8f5e8;
+      border-radius: 40px;
+      border: 2px solid #2e7d32;
+      margin-left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ----- MAIN TWO-COLUMN SECTION ----- */
+    .main-content {
+      display: flex;
+      gap: 2.5rem;
+      margin: 2rem 0 3rem 0;
+      flex-wrap: wrap;
+    }
+
+    /* LEFT SIDE: image */
+    .image-left {
+      flex: 1 1 300px;
+      min-width: 280px;
+    }
+
+    .image-left img {
+      width: 100%;
+      border-radius: 30px;
+      box-shadow: 0 20px 25px -12px #598244;
+    }
+
+    /* RIGHT SIDE: info panel */
+    .krishi-info-right {
+      flex: 1 1 350px;
+      background: #f5ffe7;
+      border-radius: 2.8rem;
+      border: 5px solid #8abb73;
+      padding: 2.2rem 2rem;
+      box-shadow: inset 0 0 0 4px #ddf5c4, 0 20px 20px -12px #4f753f;
+    }
+
+    .krishi-headline {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #1d511d;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-bottom: 4px dotted #a7cf8a;
+      padding-bottom: 0.8rem;
+    }
+
+    .krishi-headline i {
+      font-size: 2.5rem;
+      color: #cc8c2f;
+    }
+
+    .info-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .info-line {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #1d411d;
+      background: #eaffd4;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      border: 2px solid #92bb7c;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 0 #649349;
+    }
+
+    .info-line i {
+      width: 2rem;
+      color: #487a30;
+      font-size: 1.7rem;
+    }
+
+    /* ----- BOTTOM ICON BAR ----- */
+    .bottom-icon-bar {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #ecfadc;
+      border-top: 6px solid #7aa864;
+      border-bottom: 6px solid #7aa864;
+      padding: 0.8rem 1rem 0.6rem;
+      border-radius: 60px 60px 30px 30px;
+      box-shadow: 0 -6px 0 #55833e, 0 8px 12px -6px #365f29;
+    }
+
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 2rem;
+      color: #1a531a;
+      background: #ffffe8;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      border: 3px solid #7daf64;
+      min-width: 80px;
+      transition: 0.1s;
+      cursor: pointer;
+    }
+
+    .icon-item span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+      color: #255a25;
+    }
+
+    .icon-item:hover {
+      background: #d2f5b4;
+      transform: scale(1.05);
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .top-bar { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .main-content { flex-direction: column; }
+      .bottom-icon-bar { flex-wrap: wrap; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- navigation bar -->
+    <div class="top-bar">
+      <div class="logo-left">
+        <div class="logo-image">
+          <img src="img/logo4.png" alt="Krishi Connect Logo">
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <a href="index.html">Home</a>
+        <a href="pages/post-job.html">Post Job</a>
+        <a href="pages/find-job.html">Find Job</a>
+        <a href="pages/passbook.html">Passbook</a>
+        <a href="pages/role.html">Login</a>
+        <span id="userDisplay" style="display: none;"></span>
+      </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="main-content">
+      <!-- LEFT: image -->
+      <div class="image-left">
+        <img src="img/main Image.avif" alt="Farming">
+      </div>
+
+      <!-- RIGHT: info -->
+      <div class="krishi-info-right">
+        <div class="krishi-headline">
+          <i class="fa-solid fa-seedling"></i> KRISHI CONNECT
+        </div>
+        <div class="info-lines">
+          <div class="info-line"><i class="fa-solid fa-circle-check"></i>Connects farmers with workers</div>
+          <div class="info-line"><i class="fa-solid fa-circle-check"></i> Connect with local farmers</div>
+          <div class="info-line"><i class="fa-solid fa-circle-check"></i> Supports cooperative farming</div>
+          <div class="info-line"><i class="fa-solid fa-circle-check"></i> Trust through transparency</div>
+          <div class="info-line"><i class="fa-solid fa-circle-check"></i> Empowers small farmers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ICON BAR -->
+    <div class="bottom-icon-bar">
+      <div class="icon-item" onclick="window.location.href='index.html'"><i class="fa-solid fa-house"></i><span>Home</span></div>
+      <div class="icon-item" onclick="window.location.href='pages/find-job.html'"><i class="fa-solid fa-magnifying-glass"></i><span>find Job</span></div>
+      <div class="icon-item" onclick="window.location.href='pages/post-job.html'"><i class="fa-solid fa-plus"></i><span>Post Job</span></div>
+      <div class="icon-item" onclick="window.location.href='pages/passbook.html'"><i class="fa-solid fa-book"></i><span>Passbook</span></div>
+      <div class="icon-item" onclick="window.location.href='pages/profile.html'"><i class="fa-solid fa-user"></i><span>Profile</span></div>
+    </div>
+
+  </div>
+
+  <!-- floating elements -->
+  <div style="position: fixed; bottom: 10px; left: 10px; opacity: 0.2; font-size: 4rem; pointer-events: none;">🚜🌾</div>
+  <div style="position: fixed; top: 10px; right: 20px; opacity: 0.15; font-size: 5rem; pointer-events: none;">🌻</div>
+
+  <!-- ============================================ -->
+  <!-- FIREBASE SDKs - EK BAAR (DUPLICATE HATAYE) -->
+  <!-- ============================================ -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-messaging-compat.js"></script>
+  
+  <!-- Tumhari JS files -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/speech-to-text.js"></script>
+  <script src="js/location.js"></script>
+  <script src="js/offline.js"></script>
+
+  <script>
+    // ============================================
+    // CHECK AUTH STATE - Show user info if logged in
+    // ============================================
+    firebase.auth().onAuthStateChanged((user) => {
+      const userDisplay = document.getElementById('userDisplay');
+      
+      if (user) {
+        console.log("✅ User logged in:", user.email);
+        
+        // Get user data from Firestore
+        firebase.firestore().collection('users').doc(user.uid).get()
+          .then((doc) => {
+            if (doc.exists) {
+              const userData = doc.data();
+              const displayName = userData.name || user.email.split('@')[0];
+              userDisplay.innerHTML = `👤 ${displayName}`;
+              userDisplay.style.display = 'inline-flex';
+              
+              // Change Login to Logout
+              const loginLink = document.querySelector('a[href="pages/role.html"]');
+              if (loginLink) {
+                loginLink.textContent = 'Logout';
+                loginLink.href = '#';
+                loginLink.onclick = (e) => {
+                  e.preventDefault();
+                  firebase.auth().signOut().then(() => {
+                    localStorage.clear();
+                    sessionStorage.clear();
+                    window.location.href = 'index.html';
+                  });
+                };
+              }
+            }
+          });
+      } else {
+        console.log("👤 No user logged in");
+        userDisplay.style.display = 'none';
+        
+        // Reset login link
+        const loginLink = document.querySelector('a[href="pages/role.html"]');
+        if (loginLink) {
+          loginLink.textContent = 'Login';
+          loginLink.href = 'pages/role.html';
+          loginLink.onclick = null;
+        }
+      }
+    });
+
+    // ============================================
+    // PROTECTED PAGES CHECK
+    // ============================================
+    document.querySelectorAll('.nav-bar a, .bottom-icon-bar .icon-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        const href = this.getAttribute('href') || this.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];
+        
+        if (href && href.includes('pages/')) {
+          const protectedPages = ['post-job', 'find-job', 'passbook', 'profile'];
+          const isProtected = protectedPages.some(page => href.includes(page));
+          
+          if (isProtected) {
+            const user = firebase.auth().currentUser;
+            if (!user) {
+              e.preventDefault();
+              alert('❌ पहले लॉगिन करें! Please login first.');
+              window.location.href = 'pages/login.html';
+            }
+          }
+        }
+      });
+    });
+
+    console.log("🚀 Index page ready!");
+  </script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Krishi Connect · welcome</title>
+  <!-- Font Awesome 6 for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 30%, #32522b, #32522b 90%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      position: relative;
+    }
+
+    /* floating farm icons – soft ambiance */
+    .floating-icon {
+      position: fixed;
+      font-size: clamp(3rem, 6vw, 6rem);
+      opacity: 0.1;
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(5deg);
+    }
+
+    /* main welcome card – large, with deep glass effect */
+    .welcome-card {
+      width: 100%;
+      max-width: 1300px;
+      background: rgba(156, 156, 134, 0.1);
+      backdrop-filter: blur(15px) saturate(180%);
+      -webkit-backdrop-filter: blur(15px) saturate(180%);
+      border-radius: clamp(2rem, 5vw, 4rem);
+      box-shadow: 0 40px 60px -20px #0f2b0f, inset 0 2px 8px rgba(255, 255, 220, 0.3);
+      border: 2px solid rgba(156, 156, 134, 0.1);
+      padding: 2rem;
+      z-index: 2;
+    }
+
+    /* split flex layout – image left, content right */
+    .split-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    /* left side – agriculture image with organic frame */
+    .image-panel {
+      flex: 1 1 45%;
+      min-width: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-frame {
+      background: rgba(220, 240, 180, 0.2);
+      backdrop-filter: blur(5px);
+      border-radius: 40% 60% 40% 60% / 50% 40% 60% 50%;
+      padding: 1.5rem;
+      border: 3px solid rgba(210, 240, 150, 0.4);
+      box-shadow: 0 30px 40px -20px #102010, inset 0 0 30px #c0e0a0;
+    }
+
+    .agri-art {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1 / 1;
+      border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%;
+      background: linear-gradient(135deg, #7fb15d, #3e6b3e);
+      box-shadow: 0 25px 40px -12px #0f2f0f, 0 0 0 6px #fbffdb inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* abstract farm representation – modern & unique */
+    .agri-art::before {
+      content: "";
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      background: repeating-linear-gradient(45deg, rgba(250, 240, 120, 0.2) 0px, rgba(250, 240, 120, 0.2) 15px, transparent 15px, transparent 30px);
+      animation: drift 18s infinite linear;
+    }
+
+    .agri-art::after {
+      content: "🌾🌽🚜";
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: #fffbc2;
+      text-shadow: 4px 8px 10px #1a3b1a;
+      background: rgba(0,0,0,0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      backdrop-filter: blur(5px);
+      border: 2px solid #fbffdb;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(10%, 10%) rotate(5deg); }
+    }
+
+    /* right side – welcome content with glass panels */
+    .content-panel {
+      flex: 1 1 45%;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    /* main welcome glass block */
+    .welcome-block {
+      background: rgba(20, 45, 20, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 3rem 1.5rem 3rem 1.5rem;
+      border: 2px solid rgba(210, 245, 150, 0.35);
+      padding: 2.2rem 2rem;
+      box-shadow: 0 30px 40px -25px #0b200b, inset 0 0 20px #a0d080;
+    }
+
+    .greeting {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 600;
+      color: #ecffe3;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .greeting i {
+      color: #fbe676;
+      font-size: 2rem;
+    }
+
+    .app-name {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .app-name span {
+      display: block;
+      background: linear-gradient(135deg, #fdf5b6, #fbffb9, #e0ffb0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 4px 15px #1f4f1f;
+    }
+
+    .tagline {
+      font-size: 1.3rem;
+      color: #dbffb8;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(0,0,0,0.15);
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      width: fit-content;
+      border: 1px solid #b0e080;
+    }
+
+    /* get started button – modern glass morph */
+    .get-started {
+      background: rgba(70, 130, 50, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 3px solid rgba(240, 255, 160, 0.7);
+      border-bottom: 8px solid #3a8030;
+      color: #fffef0;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 800;
+      padding: 1.3rem 2.5rem;
+      border-radius: 70px 70px 30px 30px;
+      width: fit-content;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      box-shadow: 0 25px 30px -12px #1b3b1b, 0 0 30px #b0f090;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin: 0.5rem 0;
+    }
+
+    .get-started i {
+      font-size: 2.2rem;
+      color: #fbffb9;
+      transition: 0.2s;
+    }
+
+    .get-started:hover {
+      background: rgba(90, 160, 60, 0.5);
+      border-bottom-width: 6px;
+      transform: translateY(4px) scale(1.02);
+      box-shadow: 0 20px 30px -10px #0f2f0f;
+    }
+
+    .get-started:hover i {
+      transform: translateX(8px);
+    }
+
+    /* extra details – farm fresh cards */
+    .farm-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .highlight-item {
+      background: rgba(50, 80, 30, 0.25);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      border: 2px solid rgba(160, 210, 100, 0.4);
+      padding: 0.6rem 1.5rem;
+      color: #efffcf;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 10px 15px -10px #0f2f0f;
+    }
+
+    .highlight-item i {
+      color: #fbe676;
+      font-size: 1.4rem;
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 850px) {
+      .split-panel {
+        flex-direction: column;
+      }
+      .content-panel {
+        align-items: center;
+        text-align: center;
+      }
+      .welcome-block {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .tagline {
+        justify-content: center;
+      }
+      .farm-highlight {
+        justify-content: center;
+      }
+      .get-started {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .welcome-card {
+        padding: 1.2rem;
+      }
+      .greeting {
+        font-size: 1.5rem;
+      }
+      .highlight-item {
+        font-size: 0.9rem;
+        padding: 0.4rem 1rem;
+      }
+    }
+
+    /* additional floating icons – positioned absolutely for atmosphere */
+    .floating-icon-1 { top: 3%; left: 2%; }
+    .floating-icon-2 { bottom: 5%; right: 3%; }
+    .floating-icon-3 { top: 15%; right: 8%; }
+    .floating-icon-4 { bottom: 10%; left: 5%; }
+  </style>
+</head>
+<body>
+  <!-- floating nature icons (background) -->
+  <div class="floating-icon floating-icon-1">🌱</div>
+  <div class="floating-icon floating-icon-2">🌽</div>
+  <div class="floating-icon floating-icon-3">🌻</div>
+  <div class="floating-icon floating-icon-4">🚜</div>
+
+  <!-- main welcome interface -->
+  <div class="welcome-card">
+    <div class="split-panel">
+      <!-- left: agriculture image (abstract, unique) -->
+      <div class="image-panel">
+        <div class="image-frame">
+          <div class="agri-art"></div>
+        </div>
+      </div>
+
+      <!-- right: welcome & get started -->
+      <div class="content-panel">
+        <!-- welcome glass block -->
+        <div class="welcome-block">
+          <div class="greeting">
+            <i class="fa-regular fa-hand-peace"></i> Welcome, to
+          </div>
+          <div class="app-name">
+            <span>KRISHI</span>
+            <span>CONNECT</span>
+          </div>
+        </div>
+
+        <!-- get started button (glass) -->
+       <button class="get-started" onclick="window.location.href='land.html'">
+          Get Started <i class="fa-solid fa-arrow-right-long"></i>
+        </button>
+
+        <!-- extra farm highlights (small cards) -->
+        <div class="farm-highlight">
+          <div class="highlight-item"><i class="fa-solid fa-tractor"></i> Smart Advisory</div>
+          <div class="highlight-item"><i class="fa-solid fa-hand-holding-heart"></i> Farmer First</div>
+          <div class="highlight-item"><i class="fa-solid fa-user"></i>Royal Farmer</div>
+        </div>
+
+        <!-- subtle hint – connects to all above pages -->
+        <div style="color: #b0da90; font-size: 1rem; margin-top: 0.5rem; background: rgba(0,0,0,0.1); padding: 0.4rem 1.2rem; border-radius: 60px; backdrop-filter: blur(4px); width: fit-content;">
+         
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- FIREBASE + FEATURES INTEGRATION (NO HTML CHANGES) -->
+  <!-- ============================================ -->
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-messaging-compat.js"></script>
+
+  <script>
+    // ============================================
+    // FIREBASE CONFIGURATION - AAPKA EXACT CONFIG
+    // ============================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBu8BLhIM8yx7G91ds5PE61Xeesi4T9Fzg",
+      authDomain: "krishi-connect-3f792.firebaseapp.com",
+      projectId: "krishi-connect-3f792",
+      storageBucket: "krishi-connect-3f792.firebasestorage.app",
+      messagingSenderId: "670927040797",
+      appId: "1:670927040797:web:c968fd61946695550871f4"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    
+    // Enable offline persistence (rural areas ke liye)
+    db.enablePersistence()
+      .catch((err) => {
+        if (err.code === 'failed-precondition') {
+          console.log('Multiple tabs open - persistence limited');
+        } else if (err.code === 'unimplemented') {
+          console.log('Browser doesn\'t support persistence');
+        }
+      });
+
+    console.log("✅ Firebase Connected Successfully!");
+
+    // ============================================
+    // CHECK IF USER IS ALREADY LOGGED IN
+    // ============================================
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        console.log("✅ User already logged in:", user.email);
+        // User logged in hai to directly dashboard par bhej sakte ho
+        // Lekin abhi opening page hai, isliye sirf console mein dikha rahe
+      } else {
+        console.log("👤 No user logged in");
+      }
+    });
+
+    // ============================================
+    // GET STARTED BUTTON - ALREADY WORKING
+    // ============================================
+    // Aapka button already `land.html` par redirect kar raha hai
+    // Agar aap chahti ho ki logged in user seedha dashboard par jaye:
+    
+    const getStartedBtn = document.querySelector('.get-started');
+    if (getStartedBtn) {
+      getStartedBtn.addEventListener('click', (e) => {
+        // Agar user logged in hai to dashboard par bhejo
+        const user = auth.currentUser;
+        if (user) {
+          e.preventDefault();
+          // User ki role check karo
+          db.collection('users').doc(user.uid).get()
+            .then((doc) => {
+              if (doc.exists) {
+                const role = doc.data().role;
+                if (role === 'farmer') {
+                  window.location.href = 'pages/profile.html';
+                } else if (role === 'labour') {
+                  // Check if team or individual
+                  if (doc.data().labourType === 'team') {
+                    window.location.href = 'pages/profile.html';
+                  } else {
+                    window.location.href = 'pages/profile.html';
+                  }
+                } else {
+                  window.location.href = 'land.html';
+                }
+              } else {
+                window.location.href = 'land.html';
+              }
+            })
+            .catch(() => {
+              window.location.href = 'land.html';
+            });
+        }
+        // Agar user logged in nahi hai to normal redirect
+      });
+    }
+
+    // ============================================
+    // FCM NOTIFICATIONS SETUP (For later use)
+    // ============================================
+    async function setupNotifications() {
+      try {
+        const messaging = firebase.messaging();
+        
+        // Service worker register
+        if ('serviceWorker' in navigator) {
+          await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+          console.log('✅ Service worker registered');
+        }
+        
+        // Request permission
+        const permission = await Notification.requestPermission();
+        if (permission === 'granted') {
+          console.log('✅ Notification permission granted');
+          
+          // Get FCM token (VAPID key Firebase Console se lena hoga)
+          // const token = await messaging.getToken({ vapidKey: 'YOUR_VAPID_KEY' });
+          // console.log('FCM Token:', token);
+        }
+      } catch (error) {
+        console.log('Notifications not supported:', error);
+      }
+    }
+
+    // Notifications setup - thodi der baad, taaki user pehle page dekhe
+    setTimeout(() => {
+      if ('Notification' in window) {
+        setupNotifications();
+      }
+    }, 3000);
+
+    // ============================================
+    // VISIT COUNTER (Optional - Firebase se track)
+    // ============================================
+    async function trackPageVisit() {
+      try {
+        await db.collection('analytics').add({
+          page: 'opening',
+          timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+          userAgent: navigator.userAgent,
+          language: navigator.language
+        });
+        console.log('📊 Page visit tracked');
+      } catch (error) {
+        console.log('Analytics not available offline');
+      }
+    }
+
+    // Track visit (only if online)
+    if (navigator.onLine) {
+      trackPageVisit();
+    } else {
+      console.log('📴 Offline mode - visit will be tracked later');
+    }
+
+    // ============================================
+    // CHECK INTERNET CONNECTION
+    // ============================================
+    window.addEventListener('online', () => {
+      console.log('🌐 Internet connected');
+      trackPageVisit(); // Retry tracking
+    });
+
+    window.addEventListener('offline', () => {
+      console.log('📴 Internet disconnected - working in offline mode');
+    });
+
+    // ============================================
+    // SPEECH-TO-TEXT READY (Will be used in other pages)
+    // ============================================
+    console.log("🎤 Speech-to-text feature ready for forms");
+  </script>
+    <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-messaging-compat.js"></script>
+  
+  <!-- Tumhari JS files -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/speech-to-text.js"></script>
+  <script src="js/location.js"></script>
+  <script src="js/offline.js"></script>
+</body>
+</html>

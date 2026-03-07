@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishi Connect · passbook · land‑page sizing</title>
+  <!-- Font Awesome 6 for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === identical base reset & background as land page (soft agricultural) === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e6f0da;  /* same as land page background */
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.8rem 2rem;   /* consistent with land page body flow */
+    }
+
+    /* main container EXACT sizing & proportions as land page's .app-layout */
+    .app-layout {
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.8rem 2rem 1rem 2rem;   /* exactly like land page */
+      background: #fefef7;
+      border-radius: 0 0 3rem 3rem;
+      box-shadow: 0 15px 30px -12px #43643b;
+    }
+
+    /* --- TOP BAR: logo left + navigation right (identical to land page) --- */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.8rem;
+      width: 100%;
+    }
+
+    .logo-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-image {
+      background: #367a30;
+      width: 80px;
+      height: 80px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #fbffdb;
+      box-shadow: 0 12px 12px -8px #235f23;
+      overflow: hidden;
+    }
+
+    .logo-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      background: #ecfbe0;
+      padding: 0.8rem 1.9rem;
+      align-items: center;
+      border-radius: 60px;
+      border: 3px solid #9bc181;
+    }
+
+    .nav-bar a{
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1a4f1a;
+      padding: 0.5rem 1rem;
+      text-align: center;
+      border-radius: 40px;
+      background: white;
+      border: 2px solid #9ec084;
+      text-decoration:none;
+      transition: all 0.2s;
+    }
+
+    .nav-bar a:hover {
+      background: #d4f0bc;
+      transform: scale(1.05);
+    }
+
+    /* User display in navbar */
+    #userDisplay {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1a4f1a;
+      padding: 0.5rem 1rem;
+      background: #e8f5e8;
+      border-radius: 40px;
+      border: 2px solid #2e7d32;
+      margin-left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* --- MAIN CONTENT: no image section, we use a container similar to .krishi-info-right but full width --- */
+    .passbook-container {
+      width: 100%;
+      background: #f5ffe7;
+      border-radius: 2.8rem;
+      border: 5px solid #8abb73;
+      padding: 2.2rem 2rem;
+      box-shadow: inset 0 0 0 4px #ddf5c4, 0 20px 20px -12px #4f753f;
+      margin: 2rem 0 3rem 0;   /* same vertical spacing as main-content in land page */
+    }
+
+    .page-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #1d4a1d;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #ffffffb0;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      border: 3px solid #86b36b;
+      width: fit-content;
+    }
+
+    .page-title i {
+      color: #cc8f2f;
+    }
+
+    /* Summary stats */
+    .summary-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      flex: 1;
+      min-width: 120px;
+      background: white;
+      padding: 1.2rem;
+      border-radius: 60px;
+      border: 3px solid #7db161;
+      box-shadow: 0 5px 0 #54833d;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 1.4rem;
+      color: #346a24;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1f541f;
+    }
+
+    /* passbook entries container */
+    .passbook-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 1rem;
+    }
+
+    /* individual passbook entry card (unchanged styling) */
+    .entry-card {
+      background: #edfbe2;
+      border-radius: 2.5rem 1.5rem 2.5rem 1.5rem;
+      border: 3px solid #9cc084;
+      padding: 2rem;
+      box-shadow: inset 0 0 0 5px #daf5c4, 0 15px 20px -12px #3f6633;
+    }
+
+    .entry-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 3px dotted #87b36e;
+      padding-bottom: 1rem;
+    }
+
+    .entry-header i {
+      font-size: 2.2rem;
+      color: #d68d2c;
+      background: white;
+      padding: 0.6rem;
+      border-radius: 50%;
+      border: 3px solid #8fb576;
+    }
+
+    .entry-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1d4a1d;
+    }
+
+    .entry-job {
+      font-size: 1.6rem;
+      color: #cc8f2f;
+      margin-left: auto;
+      background: white;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      border: 2px solid #7db161;
+    }
+
+    .details-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-box {
+      background: white;
+      padding: 1rem 0.8rem;
+      border-radius: 50px;
+      border: 3px solid #7db161;
+      box-shadow: 0 5px 0 #54833d;
+      text-align: center;
+    }
+
+    .detail-label {
+      font-size: 1.2rem;
+      color: #346a24;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .detail-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1f541f;
+    }
+
+    .sd-dd-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: #f5ffe3;
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      border: 4px solid #87b36e;
+    }
+
+    .sd-item, .dd-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      border: 3px solid #7db161;
+    }
+
+    .sd-item i, .dd-item i {
+      font-size: 1.8rem;
+      color: #d68d2c;
+    }
+
+    .sd-item span, .dd-item span {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1f541f;
+    }
+
+    .accepted-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #eaffd0;
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      border: 4px solid #87b36e;
+    }
+
+    .accepted-icon {
+      font-size: 2rem;
+      color: #d68d2c;
+    }
+
+    .accepted-text {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1f541f;
+    }
+
+    .accepted-date {
+      background: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      border: 3px solid #7db161;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1d4a1d;
+      margin-left: auto;
+    }
+
+    .status-badge {
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      background: #4CAF50;
+      color: white;
+      display: inline-block;
+    }
+
+    .status-badge.completed {
+      background: #2e7d32;
+    }
+
+    .status-badge.pending {
+      background: #ff9800;
+    }
+
+    .status-badge.accepted {
+      background: #2196F3;
+    }
+
+    /* loading and empty states */
+    .loading, .no-entries {
+      text-align: center;
+      padding: 3rem;
+      font-size: 1.8rem;
+      color: #1d4a1d;
+      background: white;
+      border-radius: 60px;
+      border: 3px dashed #7db161;
+    }
+
+    .find-work-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 40px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .find-work-btn:hover {
+      background: #45a049;
+    }
+
+    .fa-spinner {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* bottom icon bar – exactly same as land page (1st home, 2nd search, 3rd +, 4th book, 5th profile) */
+    .bottom-icon-bar {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #ecfadc;
+      border-top: 6px solid #7aa864;
+      border-bottom: 6px solid #7aa864;
+      padding: 0.8rem 1rem 0.6rem;
+      border-radius: 60px 60px 30px 30px;
+      box-shadow: 0 -6px 0 #55833e, 0 8px 12px -6px #365f29;
+    }
+
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 2rem;
+      color: #1a531a;
+      background: #ffffe8;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      border: 3px solid #7daf64;
+      min-width: 80px;
+      transition: 0.1s;
+      cursor: pointer;
+    }
+
+    .icon-item span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+      color: #255a25;
+    }
+
+    .icon-item:hover {
+      background: #d2f5b4;
+      transform: scale(1.05);
+    }
+
+    /* small agri note */
+    .agri-note {
+      margin-top: 2rem;
+      text-align: center;
+      color: #3f6a30;
+      font-weight: 600;
+      font-size: 1.1rem;
+      background: #e2f0d4;
+      padding: 0.5rem;
+      border-radius: 100px;
+      border: 2px solid #95bd7c;
+    }
+
+    /* responsive exactly as land page */
+    @media (max-width: 800px) {
+      .top-bar { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .bottom-icon-bar { flex-wrap: wrap; gap: 0.5rem; }
+      .details-row { grid-template-columns: 1fr; }
+      .sd-dd-row { flex-direction: column; }
+      .accepted-row { flex-direction: column; align-items: flex-start; }
+      .accepted-date { margin-left: 0; }
+      .summary-stats { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">   <!-- same container class & sizing as land page -->
+
+    <!-- top bar: logo left + navigation right (identical to land page) -->
+    <div class="top-bar">
+      <div class="logo-left">
+        <div class="logo-image">
+          <img src="../img/logo4.png" alt="Logo">
+        </div>
+      </div>
+      <div class="nav-bar">
+        <a href="../index.html">Home</a>
+        <a href="post-job.html">Post Job</a>
+        <a href="find-job.html">Find Job</a>
+        <a href="passbook.html">Passbook</a>
+        <a href="login.html">Login</a>
+        <span id="userDisplay" style="display: none;"></span>
+      </div>
+    </div>
+
+    <!-- PASSBOOK SECTION – using a container with same style as land page info panel -->
+    <div class="passbook-container">
+      <!-- page title -->
+      <div class="page-title">
+        <i class="fa-solid fa-book-open"></i> Passbook
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="summary-stats" id="summaryStats">
+        <div class="stat-card">
+          <div class="stat-label">Total Jobs</div>
+          <div class="stat-value" id="totalJobs">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Earned</div>
+          <div class="stat-value" id="totalEarned">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Jobs</div>
+          <div class="stat-value" id="activeJobs">0</div>
+        </div>
+      </div>
+
+      <!-- passbook entries container -->
+      <div class="passbook-entries" id="passbookEntries">
+        <!-- Entries will be loaded dynamically -->
+        <div class="loading">
+          <i class="fa-solid fa-spinner fa-spin"></i> Loading your work history...
+        </div>
+      </div>
+
+      <!-- small agri note -->
+      <div class="agri-note">
+        <i class="fa-regular fa-hand-peace"></i> Your complete job history
+      </div>
+    </div> <!-- end passbook-container -->
+
+    <!-- BOTTOM ICON BAR: 1st home, 2nd search, 3rd +, 4th book, 5th profile (exact order) -->
+    <div class="bottom-icon-bar">
+      <div class="icon-item" onclick="window.location.href='../index.html'"><i class="fa-solid fa-house"></i><span>Home</span></div>
+      <div class="icon-item" onclick="window.location.href='find-job.html'"><i class="fa-solid fa-magnifying-glass"></i><span>find Job</span></div>
+      <div class="icon-item" onclick="window.location.href='post-job.html'"><i class="fa-solid fa-plus"></i><span>Post Job</span></div>
+      <div class="icon-item" onclick="window.location.href='passbook.html'"><i class="fa-solid fa-book"></i><span>Passbook</span></div>
+      <div class="icon-item" onclick="window.location.href='profile.html'"><i class="fa-solid fa-user"></i><span>Profile</span></div>
+    </div>
+
+  </div> <!-- end .app-layout -->
+
+  <!-- small fixed decoration, same style as previous pages -->
+  <div style="position: fixed; bottom: 10px; left: 10px; opacity: 0.2; font-size: 4rem; pointer-events: none;">🚜🌾</div>
+  <div style="position: fixed; top: 10px; right: 20px; opacity: 0.15; font-size: 5rem; pointer-events: none;">🌻</div>
+
+  <!-- ============================================ -->
+  <!-- FIREBASE SDKs - EK BAAR -->
+  <!-- ============================================ -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  
+  <!-- Firebase Config -->
+  <script src="../js/firebase-config.js"></script>
+
+  <script>
+    // ============================================
+    // PASSBOOK PAGE - FIREBASE INTEGRATION
+    // ============================================
+    
+    // Wait for DOM to load
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log("📄 Passbook page loaded");
+      
+      // Check if Firebase is available
+      if (typeof firebase === 'undefined') {
+        console.error("❌ Firebase not loaded!");
+        document.getElementById('passbookEntries').innerHTML = `
+          <div class="no-entries">
+            <i class="fa-solid fa-circle-exclamation"></i><br>
+            Firebase not loaded. Please check your connection.
+          </div>
+        `;
+        return;
+      }
+
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+
+      // ============================================
+      // CHECK AUTH STATE
+      // ============================================
+      auth.onAuthStateChanged(async (user) => {
+        if (!user) {
+          console.log("❌ No user logged in");
+          document.getElementById('passbookEntries').innerHTML = `
+            <div class="no-entries">
+              <i class="fa-regular fa-face-frown"></i><br>
+              Please login to view your passbook<br>
+              <button onclick="window.location.href='login.html'" class="find-work-btn">
+                <i class="fa-solid fa-right-to-bracket"></i> Login
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        console.log("✅ User logged in:", user.email);
+        
+        // Update user display
+        const userDisplay = document.getElementById('userDisplay');
+        userDisplay.innerHTML = `👤 ${user.email.split('@')[0]}`;
+        userDisplay.style.display = 'inline-flex';
+        
+        // Update login link to logout
+        const loginLink = document.querySelector('a[href="login.html"]');
+        if (loginLink) {
+          loginLink.textContent = 'Logout';
+          loginLink.href = '#';
+          loginLink.onclick = (e) => {
+            e.preventDefault();
+            auth.signOut().then(() => {
+              window.location.href = '../index.html';
+            });
+          };
+        }
+
+        // Load passbook entries
+        await loadPassbookEntries(user.uid);
+      });
+
+      // ============================================
+      // LOAD PASSBOOK ENTRIES FROM FIRESTORE
+      // ============================================
+      async function loadPassbookEntries(userId) {
+        const entriesContainer = document.getElementById('passbookEntries');
+        const totalJobsEl = document.getElementById('totalJobs');
+        const totalEarnedEl = document.getElementById('totalEarned');
+        const activeJobsEl = document.getElementById('activeJobs');
+        
+        try {
+          // Try to get passbook entries
+          let snapshot;
+          try {
+            snapshot = await db.collection('passbook')
+              .where('labourId', '==', userId)
+              .orderBy('appliedAt', 'desc')
+              .get();
+          } catch (orderError) {
+            // If index doesn't exist, try without order
+            console.log("Index missing, trying without order");
+            snapshot = await db.collection('passbook')
+              .where('labourId', '==', userId)
+              .get();
+          }
+          
+          console.log(`📊 Found ${snapshot.size} passbook entries`);
+          
+          if (snapshot.empty) {
+            // Create sample data for new user
+            await createSamplePassbook(userId);
+            // Reload after creating samples
+            snapshot = await db.collection('passbook')
+              .where('labourId', '==', userId)
+              .get();
+          }
+          
+          // Process entries
+          const entries = [];
+          let totalJobs = 0;
+          let totalEarned = 0;
+          let activeJobs = 0;
+          
+          snapshot.forEach(doc => {
+            const entry = { id: doc.id, ...doc.data() };
+            entries.push(entry);
+            
+            // Calculate stats
+            totalJobs++;
+            
+            const salaryNum = parseInt(entry.salary?.toString().replace(/[^0-9]/g, '')) || 0;
+            const daysWorked = entry.daysWorked || 1;
+            const members = entry.membersCount || 1;
+            totalEarned += salaryNum * daysWorked * members;
+            
+            if (entry.status === 'accepted' || entry.status === 'active') {
+              activeJobs++;
+            }
+          });
+          
+          // Update stats
+          totalJobsEl.textContent = totalJobs;
+          totalEarnedEl.textContent = `₹${totalEarned.toLocaleString()}`;
+          activeJobsEl.textContent = activeJobs;
+          
+          // Display entries
+          displayEntries(entries);
+          
+        } catch (error) {
+          console.error("Error loading passbook:", error);
+          
+          // Check if collection doesn't exist
+          if (error.code === 'not-found' || error.message.includes('no matching index')) {
+            await createSamplePassbook(userId);
+            // Retry loading
+            loadPassbookEntries(userId);
+          } else {
+            entriesContainer.innerHTML = `
+              <div class="no-entries">
+                <i class="fa-solid fa-circle-exclamation"></i><br>
+                Error: ${error.message}<br>
+                <button onclick="location.reload()" class="find-work-btn">
+                  <i class="fa-solid fa-rotate"></i> Retry
+                </button>
+              </div>
+            `;
+          }
+        }
+      }
+
+      // ============================================
+      // CREATE SAMPLE PASSBOOK ENTRIES
+      // ============================================
+      async function createSamplePassbook(userId) {
+        try {
+          console.log("📝 Creating sample passbook entries");
+          
+          const now = new Date();
+          const yesterday = new Date(now);
+          yesterday.setDate(yesterday.getDate() - 1);
+          const lastWeek = new Date(now);
+          lastWeek.setDate(lastWeek.getDate() - 7);
+          
+          const samples = [
+            {
+              labourId: userId,
+              farmerName: 'Ramesh Kumar',
+              jobTitle: 'Tractor Driver',
+              workersNeeded: 2,
+              village: 'Bhopal',
+              salary: '₹600/day',
+              startDate: '2025-05-01',
+              endDate: '2025-05-15',
+              status: 'completed',
+              appliedAt: lastWeek.toISOString(),
+              isTeam: false,
+              daysWorked: 15,
+              membersCount: 1
+            },
+            {
+              labourId: userId,
+              farmerName: 'Suresh Patel',
+              jobTitle: 'Harvesting',
+              workersNeeded: 5,
+              village: 'Indore',
+              salary: '₹500/day',
+              startDate: '2025-05-05',
+              endDate: '2025-05-20',
+              status: 'accepted',
+              appliedAt: yesterday.toISOString(),
+              isTeam: true,
+              daysWorked: 16,
+              membersCount: 3
+            },
+            {
+              labourId: userId,
+              farmerName: 'Gopal Singh',
+              jobTitle: 'Irrigation',
+              workersNeeded: 1,
+              village: 'Sehore',
+              salary: '₹750/day',
+              startDate: '2025-05-10',
+              endDate: '2025-05-12',
+              status: 'pending',
+              appliedAt: now.toISOString(),
+              isTeam: false,
+              daysWorked: 3,
+              membersCount: 1
+            }
+          ];
+          
+          const batch = db.batch();
+          samples.forEach(sample => {
+            const ref = db.collection('passbook').doc();
+            batch.set(ref, sample);
+          });
+          
+          await batch.commit();
+          console.log("✅ Sample passbook entries created");
+          
+        } catch (error) {
+          console.error("Error creating samples:", error);
+        }
+      }
+
+      // ============================================
+      // DISPLAY PASSBOOK ENTRIES
+      // ============================================
+      function displayEntries(entries) {
+        const entriesContainer = document.getElementById('passbookEntries');
+        
+        if (entries.length === 0) {
+          entriesContainer.innerHTML = `
+            <div class="no-entries">
+              <i class="fa-regular fa-face-frown"></i><br>
+              No work history found<br>
+              <button onclick="window.location.href='find-job.html'" class="find-work-btn">
+                <i class="fa-solid fa-magnifying-glass"></i> Find Jobs
+              </button>
+            </div>
+          `;
+          return;
+        }
+        
+        let html = '';
+        
+        entries.forEach(entry => {
+          // Handle date
+          let appliedDate = entry.appliedAt ? new Date(entry.appliedAt) : new Date();
+          const formattedDate = appliedDate.toLocaleDateString('en-IN', {
+            day: '2-digit', month: '2-digit', year: '2-digit'
+          });
+          
+          // Status
+          let statusClass = '';
+          let statusText = entry.status || 'pending';
+          
+          if (entry.status === 'completed') {
+            statusClass = 'completed';
+            statusText = 'Completed';
+          } else if (entry.status === 'accepted') {
+            statusClass = 'accepted';
+            statusText = 'Active';
+          } else {
+            statusClass = 'pending';
+            statusText = 'Pending';
+          }
+          
+          // Salary
+          const salaryNum = entry.salary ? entry.salary.toString().replace(/[^0-9]/g, '') : '0';
+          
+          html += `
+            <div class="entry-card">
+              <div class="entry-header">
+                <i class="fa-solid fa-user-circle"></i>
+                <div class="entry-name">${entry.farmerName || 'Farmer'}</div>
+                <div class="entry-job">${entry.jobTitle || 'Farm Work'}</div>
+                <span class="status-badge ${statusClass}">${statusText}</span>
+              </div>
+
+              <div class="details-row">
+                <div class="detail-box">
+                  <div class="detail-label">req</div>
+                  <div class="detail-value">${entry.workersNeeded || 1}</div>
+                </div>
+                <div class="detail-box">
+                  <div class="detail-label">add</div>
+                  <div class="detail-value">${entry.village || 'Bhopal'}</div>
+                </div>
+                <div class="detail-box">
+                  <div class="detail-label">sal</div>
+                  <div class="detail-value">₹${salaryNum}</div>
+                </div>
+              </div>
+
+              <div class="sd-dd-row">
+                <div class="sd-item">
+                  <i class="fa-regular fa-calendar-check"></i>
+                  <span>S D : ${entry.startDate ? entry.startDate.split('-').reverse().join('/') : '01/05/25'}</span>
+                </div>
+                <div class="dd-item">
+                  <i class="fa-regular fa-calendar-times"></i>
+                  <span>DD : ${entry.endDate ? entry.endDate.split('-').reverse().join('/') : '15/05/25'}</span>
+                </div>
+              </div>
+
+              <div class="accepted-row">
+                <div class="accepted-icon">
+                  <i class="fa-regular fa-circle-check"></i>
+                </div>
+                <div class="accepted-text">Applied on :</div>
+                <div class="accepted-date">${formattedDate}</div>
+              </div>
+              
+              ${entry.isTeam ? `
+              <div style="margin-top:1rem; padding:0.5rem; background:#fcf9d7; border-radius:40px; text-align:center;">
+                <i class="fa-solid fa-people-group"></i> Team Job · ${entry.membersCount || 2} members
+              </div>
+              ` : ''}
+            </div>
+          `;
+        });
+        
+        entriesContainer.innerHTML = html;
+      }
+
+      // ============================================
+      // OFFLINE DETECTION
+      // ============================================
+      function updateOnlineStatus() {
+        const statusDiv = document.createElement('div');
+        statusDiv.id = 'offline-status';
+        statusDiv.style.cssText = `
+          position: fixed;
+          bottom: 20px;
+          left: 20px;
+          background: ${navigator.onLine ? '#4CAF50' : '#f44336'};
+          color: white;
+          padding: 8px 16px;
+          border-radius: 20px;
+          font-size: 14px;
+          z-index: 9999;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        `;
+        statusDiv.innerHTML = navigator.onLine ? 
+          '<i class="fa-solid fa-wifi"></i> Online' : 
+          '<i class="fa-solid fa-wifi-slash"></i> Offline (Showing cached data)';
+        
+        const oldStatus = document.getElementById('offline-status');
+        if (oldStatus) oldStatus.remove();
+        document.body.appendChild(statusDiv);
+        
+        setTimeout(() => {
+          if (statusDiv.parentNode) statusDiv.remove();
+        }, 3000);
+      }
+
+      window.addEventListener('online', updateOnlineStatus);
+      window.addEventListener('offline', updateOnlineStatus);
+      
+      console.log("🚀 Passbook page ready!");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishi Connect · team sign up · land‑page sizing</title>
+  <!-- Font Awesome 6 for icons (same as previous) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === identical base reset & background as land page (soft agricultural) === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e6f0da;  /* same as land page background */
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.8rem 2rem;   /* consistent with land page body flow */
+    }
+
+    /* main container EXACT sizing & proportions as land page's .app-layout */
+    .app-layout {
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.8rem 2rem 1rem 2rem;   /* exactly like land page */
+      background: #fefef7;
+      border-radius: 0 0 3rem 3rem;
+      box-shadow: 0 15px 30px -12px #43643b;
+    }
+
+    /* --- TOP BAR: logo left + navigation right (identical to land page) --- */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.8rem;
+      width: 100%;
+    }
+
+    .logo-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-image {
+      background: #367a30;
+      width: 80px;
+      height: 80px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #fbffdb;
+      box-shadow: 0 12px 12px -8px #235f23;
+      overflow: hidden;
+    }
+
+    .logo-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      background: #ecfbe0;
+      padding: 0.8rem 1.9rem;
+      align-items: center;
+      border-radius: 60px;
+      border: 3px solid #9bc181;
+    }
+
+    .nav-bar a{
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1a4f1a;
+      padding: 0.5rem 1rem;
+      text-align: center;
+      border-radius: 40px;
+      background: white;
+      border: 2px solid #9ec084;
+      text-decoration:none;
+      transition: all 0.2s;
+    }
+
+    .nav-bar a:hover {
+      background: #d4f0bc;
+      transform: scale(1.05);
+    }
+
+    /* User display in navbar */
+    #userDisplay {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1a4f1a;
+      padding: 0.5rem 1rem;
+      background: #e8f5e8;
+      border-radius: 40px;
+      border: 2px solid #2e7d32;
+      margin-left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* --- MAIN CONTENT: team signup container (same style as land page info panel) --- */
+    .team-container {
+      width: 100%;
+      background: #f5ffe7;
+      border-radius: 2.8rem;
+      border: 5px solid #8abb73;
+      padding: 2.2rem 2rem;
+      box-shadow: inset 0 0 0 4px #ddf5c4, 0 20px 20px -12px #4f753f;
+      margin: 2rem 0 3rem 0;   /* same vertical spacing as main-content in land page */
+    }
+
+    /* form panel – integrated inside container */
+    .form-panel {
+      background: #edfbe2;
+      border-radius: 3rem 2rem 3rem 2rem;
+      border: 3px solid #9cc084;
+      padding: 2.5rem 2rem 2.8rem;
+      box-shadow: inset 0 0 0 5px #daf5c4, 0 25px 30px -18px #3f6633;
+      margin-top: 0.5rem;
+    }
+
+    .field-group {
+      margin-bottom: 2.2rem;
+    }
+
+    .field-label {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1d4a1d;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #ffffffb0;
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      border: 2px solid #86b36b;
+      width: fit-content;
+    }
+
+    .field-label i {
+      font-size: 1.8rem;
+      color: #cc8f2f;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 1.4rem 2rem;
+      font-size: 1.8rem;
+      border: 5px solid #7db161;
+      border-radius: 70px 70px 30px 30px;
+      background: #fffef2;
+      outline: none;
+      box-shadow: 0 18px 25px -14px #3e7032, inset 0 2px 8px #dafbbc;
+      transition: all 0.2s;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .input-field:hover, .input-field:focus {
+      background: #fffde5;
+      border-color: #5f9e47;
+      transform: scale(1.01);
+    }
+
+    select.input-field {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%233d8a2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+      background-repeat: no-repeat;
+      background-position: right 1.5rem center;
+      background-size: 2rem;
+    }
+
+    .members-container {
+      background: #f5ffe3;
+      border-radius: 50px;
+      border: 4px solid #87b36e;
+      padding: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .member-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .member-row i {
+      font-size: 1.8rem;
+      color: #d68d2c;
+      background: white;
+      padding: 0.5rem;
+      border-radius: 50%;
+      border: 2px solid #8fb576;
+    }
+
+    .member-input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      font-size: 1.6rem;
+      border: 3px solid #7db161;
+      border-radius: 50px;
+      background: white;
+      outline: none;
+    }
+
+    .add-member {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fcf9d7;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      border: 3px solid #8fb576;
+      color: #346a24;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-member:hover {
+      background: #f5e6b8;
+      transform: scale(1.02);
+    }
+
+    .signup-btn {
+      background: #3d8a2f;
+      border: none;
+      border-bottom: 8px solid #235d1a;
+      color: white;
+      font-size: 2.4rem;
+      font-weight: 800;
+      padding: 1.4rem 2rem;
+      border-radius: 60px 60px 30px 30px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 2rem;
+      box-shadow: 0 18px 25px -12px #306127;
+    }
+
+    .signup-btn i {
+      font-size: 2.2rem;
+      color: #f9f7b6;
+    }
+
+    .signup-btn:hover {
+      background: #4a9f38;
+      border-bottom-width: 6px;
+      transform: translateY(2px);
+    }
+
+    .signup-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .login-redirect-btn {
+      background: white;
+      padding: 0.4rem 1.5rem;
+      border-radius: 40px;
+      border: 2px solid #86b36b;
+      color: #1d4a1d;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-left: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .login-redirect-btn:hover {
+      background: #3d8a2f;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .message {
+      margin: 1rem 0;
+      padding: 1rem;
+      border-radius: 1rem;
+      text-align: center;
+      font-size: 1.4rem;
+      display: none;
+    }
+
+    .message.error {
+      background: #ffebee;
+      color: #c62828;
+      border: 2px solid #ef9a9a;
+      display: block;
+    }
+
+    .message.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #a5d6a7;
+      display: block;
+    }
+
+    /* small agri note */
+    .agri-note {
+      margin-top: 2rem;
+      text-align: center;
+      color: #3f6a30;
+      font-weight: 600;
+      font-size: 1.1rem;
+      background: #e2f0d4;
+      padding: 0.5rem;
+      border-radius: 100px;
+      border: 2px solid #95bd7c;
+    }
+
+    /* bottom icon bar – exactly same as land page (1st home, 2nd search, 3rd +, 4th book, 5th profile) */
+    .bottom-icon-bar {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #ecfadc;
+      border-top: 6px solid #7aa864;
+      border-bottom: 6px solid #7aa864;
+      padding: 0.8rem 1rem 0.6rem;
+      border-radius: 60px 60px 30px 30px;
+      box-shadow: 0 -6px 0 #55833e, 0 8px 12px -6px #365f29;
+    }
+
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 2rem;
+      color: #1a531a;
+      background: #ffffe8;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      border: 3px solid #7daf64;
+      min-width: 80px;
+      transition: 0.1s;
+      cursor: pointer;
+    }
+
+    .icon-item span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+      color: #255a25;
+    }
+
+    .icon-item:hover {
+      background: #d2f5b4;
+      transform: scale(1.05);
+    }
+
+    /* responsive exactly as land page */
+    @media (max-width: 800px) {
+      .top-bar { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .bottom-icon-bar { flex-wrap: wrap; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">   <!-- same container class & sizing as land page -->
+
+    <!-- top bar: logo left + navigation right (identical to land page) -->
+    <div class="top-bar">
+       <div class="logo-left">
+        <div class="logo-image">
+          <img src="../img/logo4.png" alt="Logo">
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <a href="../index.html">Home</a>
+        <a href="post-job.html">Post Job</a>
+        <a href="find-job.html">Find Job</a>
+        <a href="passbook.html">Passbook</a>
+        <a href="login.html">Login</a>
+        <span id="userDisplay" style="display: none;"></span>
+      </div>
+    </div>
+
+    <!-- TEAM SIGNUP SECTION – using a container with same style as land page info panel -->
+    <div class="team-container">
+      <!-- form panel -->
+      <div class="form-panel">
+        <!-- Message Display -->
+        <div id="message" class="message"></div>
+
+        <!-- Leader Name -->
+        <div class="field-group">
+          <div class="field-label"><i class="fa-solid fa-crown"></i> Leader Name</div>
+          <input class="input-field" type="text" id="leaderName" placeholder="name" value="">
+        </div>
+
+        <!-- Email ya Mobile Number field (SINGLE FIELD) -->
+        <div class="field-group">
+          <div class="field-label"><i class="fa-regular fa-envelope"></i> Email OR Mobile Number</div>
+          <input class="input-field" type="text" id="loginInput" placeholder="e.g., 9876543210 ya leader@example.com" value="">
+          
+        </div>
+
+        <!-- Create Password -->
+        <div class="field-group">
+          <div class="field-label"><i class="fa-solid fa-lock"></i> Create Password</div>
+          <input class="input-field" type="password" id="password" placeholder="········" value="">
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="field-group">
+          <div class="field-label"><i class="fa-solid fa-check-double"></i> Confirm Password</div>
+          <input class="input-field" type="password" id="confirmPassword" placeholder="········" value="">
+        </div>
+
+        <!-- Team Size -->
+        <div class="field-group">
+          <div class="field-label"><i class="fa-solid fa-people-group"></i> Team Size</div>
+          <select class="input-field" id="teamSize">
+            <option value="1">1 member</option>
+            <option value="2">2 members</option>
+            <option value="3">3 members</option>
+            <option value="4">4 members</option>
+            <option value="5">5 members</option>
+            <option value="6">6 members</option>
+            <option value="7">7 members</option>
+            <option value="8">8 members</option>
+            <option value="9">9 members</option>
+            <option value="10">10 members</option>
+          </select>
+        </div>
+
+        <!-- Member Name -->
+        <div class="field-group">
+          <div class="field-label"><i class="fa-solid fa-user-plus"></i> Member Name</div>
+          <div class="members-container" id="membersContainer">
+            <div class="member-row">
+              <i class="fa-solid fa-user"></i>
+              <input class="member-input" type="text" id="member1" placeholder="Member 1 name" value="">
+            </div>
+          </div>
+          <div class="add-member" id="addMemberBtn">
+            <i class="fa-solid fa-plus-circle"></i> add member
+          </div>
+        </div>
+
+        <!-- Sign Up button -->
+        <button class="signup-btn" id="signupBtn">
+          <i class="fa-regular fa-hand-peace"></i> Sign Up <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </button>
+        
+        <div style="margin-top: 1.8rem; text-align: center; color: #376d29; font-size: 1.3rem; background: #dff2cd; padding: 0.5rem; border-radius: 60px;">
+          <i class="fa-regular fa-sun"></i> already have an account? 
+          <a href="login.html" class="login-redirect-btn">Login</a>
+        </div>
+      </div> <!-- end form-panel -->
+    </div> <!-- end team-container -->
+
+    <!-- BOTTOM ICON BAR -->
+    <div class="bottom-icon-bar">
+      <div class="icon-item" onclick="window.location.href='../opening.html'"><i class="fa-solid fa-house"></i><span>Home</span></div>
+      <div class="icon-item" onclick="window.location.href='find-job.html'"><i class="fa-solid fa-magnifying-glass"></i><span>find Job</span></div>
+      <div class="icon-item" onclick="window.location.href='post-job.html'"><i class="fa-solid fa-plus"></i><span>Post Job</span></div>
+      <div class="icon-item" onclick="window.location.href='passbook.html'"><i class="fa-solid fa-book"></i><span>Passbook</span></div>
+      <div class="icon-item" onclick="window.location.href='profile.html'"><i class="fa-solid fa-user"></i><span>Profile</span></div>
+    </div>
+
+  </div> <!-- end .app-layout -->
+
+  <!-- floating elements -->
+  <div style="position: fixed; bottom: 10px; left: 10px; opacity: 0.2; font-size: 4rem; pointer-events: none;">🚜🌾</div>
+  <div style="position: fixed; top: 10px; right: 20px; opacity: 0.15; font-size: 5rem; pointer-events: none;">🌻</div>
+
+  <!-- ============================================ -->
+  <!-- FIREBASE SDKs - EK BAAR -->
+  <!-- ============================================ -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  
+  <!-- Sirf firebase-config.js chahiye -->
+  <script src="../js/firebase-config.js"></script>
+
+  <script>
+    // ============================================
+    // FIREBASE INITIALIZATION CHECK
+    // ============================================
+    console.log("🔥 Team Signup page loaded");
+    
+    if (typeof firebase === 'undefined') {
+      console.error("❌ Firebase not loaded!");
+    } else {
+      console.log("✅ Firebase loaded");
+    }
+
+    // ============================================
+    // WAIT FOR DOM TO LOAD
+    // ============================================
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log("📄 DOM fully loaded");
+      
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const messageDiv = document.getElementById('message');
+      const loginInput = document.getElementById('loginInput');
+
+      // Mobile number input validation
+      if (loginInput) {
+        loginInput.addEventListener('input', function(e) {
+          // If it looks like mobile number, restrict to numbers
+          if (this.value.length > 0 && !isNaN(this.value) && this.value.length <= 10) {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+          }
+        });
+      }
+
+      // ============================================
+      // CHECK AUTH STATE - Update UI
+      // ============================================
+      auth.onAuthStateChanged((user) => {
+        const userDisplay = document.getElementById('userDisplay');
+        
+        if (user) {
+          console.log("✅ User logged in:", user.email || user.phoneNumber);
+          const displayName = user.email ? user.email.split('@')[0] : (user.phoneNumber || 'User');
+          userDisplay.innerHTML = `👤 ${displayName}`;
+          userDisplay.style.display = 'inline-flex';
+          
+          // Change Login to Logout
+          const loginLink = document.querySelector('a[href="login.html"]');
+          if (loginLink) {
+            loginLink.textContent = 'Logout';
+            loginLink.href = '#';
+            loginLink.onclick = (e) => {
+              e.preventDefault();
+              auth.signOut().then(() => {
+                window.location.href = '../index.html';
+              });
+            };
+          }
+        } else {
+          userDisplay.style.display = 'none';
+        }
+      });
+
+      // ============================================
+      // MEMBER FIELDS FUNCTIONALITY
+      // ============================================
+      const addBtn = document.getElementById('addMemberBtn');
+      const container = document.getElementById('membersContainer');
+      let memberCount = 1;
+
+      if (addBtn && container) {
+        addBtn.addEventListener('click', function() {
+          memberCount++;
+          const newRow = document.createElement('div');
+          newRow.className = 'member-row';
+          newRow.innerHTML = `
+            <i class="fa-solid fa-user"></i>
+            <input class="member-input" type="text" id="member${memberCount}" placeholder="Member ${memberCount} name" value="">
+          `;
+          container.appendChild(newRow);
+          
+          if (memberCount >= 10) {
+            addBtn.style.display = 'none';
+          }
+        });
+      }
+
+      // ============================================
+      // COLLECT MEMBER NAMES FUNCTION
+      // ============================================
+      function collectMemberNames() {
+        const members = [];
+        for (let i = 1; i <= memberCount; i++) {
+          const memberInput = document.getElementById(`member${i}`);
+          if (memberInput && memberInput.value.trim()) {
+            members.push(memberInput.value.trim());
+          }
+        }
+        return members;
+      }
+
+      // ============================================
+      // MESSAGE DISPLAY FUNCTION
+      // ============================================
+      function showMessage(text, type) {
+        if (messageDiv) {
+          messageDiv.textContent = text;
+          messageDiv.className = `message ${type}`;
+          messageDiv.style.display = 'block';
+          
+          if (type === 'success') {
+            setTimeout(() => {
+              messageDiv.style.display = 'none';
+            }, 3000);
+          }
+        } else {
+          alert(text);
+        }
+      }
+
+      // ============================================
+      // SIGN UP BUTTON - WITH MOBILE SUPPORT
+      // ============================================
+      const signupBtn = document.getElementById('signupBtn');
+      
+      if (signupBtn) {
+        signupBtn.addEventListener('click', async function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          console.log("👆 Signup button clicked");
+          
+          // Get form values
+          const leaderName = document.getElementById('leaderName').value.trim();
+          const input = document.getElementById('loginInput')?.value.trim();
+          const password = document.getElementById('password').value;
+          const confirmPassword = document.getElementById('confirmPassword').value;
+          const teamSize = document.getElementById('teamSize').value;
+          const members = collectMemberNames();
+          
+          // Validation
+          if (!leaderName || !input || !password || !confirmPassword) {
+            showMessage('❌ सभी आवश्यक फील्ड भरें!', 'error');
+            return;
+          }
+          
+          if (password !== confirmPassword) {
+            showMessage('❌ पासवर्ड मेल नहीं खाते!', 'error');
+            return;
+          }
+          
+          if (password.length < 6) {
+            showMessage('❌ पासवर्ड कम से कम 6 अक्षर का हो!', 'error');
+            return;
+          }
+          
+          // Check if input is mobile number (10 digits)
+          let leaderEmail, phone;
+          let loginEmail;
+          
+          if (/^\d{10}$/.test(input)) {
+            // Mobile number
+            phone = input;
+            loginEmail = `${input}@phone.krishi.com`;
+            console.log("📱 Team signing up with mobile:", input);
+          } else {
+            // Email
+            leaderEmail = input;
+            loginEmail = input;
+            console.log("📧 Team signing up with email:", input);
+            
+            // Basic email validation
+            if (!input.includes('@') || !input.includes('.')) {
+              showMessage('❌ सही Email दर्ज करें!', 'error');
+              return;
+            }
+          }
+          
+          // Disable button
+          signupBtn.disabled = true;
+          signupBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Team...';
+          
+          try {
+            // Create user in Firebase Auth
+            const userCredential = await auth.createUserWithEmailAndPassword(loginEmail, password);
+            const user = userCredential.user;
+            
+            console.log("✅ Team leader created:", user.uid);
+            
+            // Prepare team data
+            const now = new Date().toISOString();
+            
+            const teamData = {
+              uid: user.uid,
+              leaderName: leaderName,
+              leaderEmail: loginEmail,
+              phone: phone || '',
+              teamName: `${leaderName}'s Team`,
+              labourType: 'team',
+              role: 'labour',
+              teamSize: parseInt(teamSize),
+              members: members,
+              membersCount: members.length,
+              createdAt: now,
+              updatedAt: now,
+              profileComplete: true
+            };
+            
+            // If mobile was used, store it separately
+            if (phone) {
+              teamData.phoneNumber = phone;
+            }
+            
+            // Save to Firestore
+            await db.collection('users').doc(user.uid).set(teamData);
+            
+            console.log("✅ Team data saved to Firestore");
+            
+            showMessage('✅ टीम सफलतापूर्वक बन गई!', 'success');
+            
+            // Redirect to team dashboard
+            setTimeout(() => {
+              window.location.href = 'profile.html';
+            }, 1500);
+            
+          } catch (error) {
+            console.error("❌ Signup error:", error);
+            
+            let errorMessage = '❌ ';
+            if (error.code === 'auth/email-already-in-use') {
+              errorMessage = '❌ यह मोबाइल/Email पहले से रजिस्टर्ड है!';
+            } else if (error.code === 'auth/invalid-email') {
+              errorMessage = '❌ ईमेल सही नहीं है!';
+            } else if (error.code === 'auth/weak-password') {
+              errorMessage = '❌ पासवर्ड कमजोर है!';
+            } else {
+              errorMessage += error.message;
+            }
+            
+            showMessage(errorMessage, 'error');
+            
+            // Re-enable button
+            signupBtn.disabled = false;
+            signupBtn.innerHTML = '<i class="fa-regular fa-hand-peace"></i> Sign Up <i class="fa-solid fa-arrow-right-to-bracket"></i>';
+          }
+        });
+      }
+
+      // ============================================
+      // SPEECH-TO-TEXT SETUP
+      // ============================================
+      function setupSpeechToText() {
+        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+          console.log("Speech recognition not supported");
+          return;
+        }
+        console.log("🎤 Speech-to-text ready");
+        
+        // Add mic buttons to text inputs
+        document.querySelectorAll('input[type="text"]:not([id*="member"])').forEach(input => {
+          if (input.parentNode.querySelector('.speech-btn')) return;
+          
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.innerHTML = '🎤';
+          btn.style.cssText = `
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            z-index: 10;
+          `;
+          
+          const wrapper = document.createElement('div');
+          wrapper.style.cssText = 'position: relative; width: 100%;';
+          input.parentNode.insertBefore(wrapper, input);
+          wrapper.appendChild(input);
+          wrapper.appendChild(btn);
+        });
+      }
+      
+      setupSpeechToText();
+
+      // ============================================
+      // OFFLINE DETECTION
+      // ============================================
+      function updateOnlineStatus() {
+        const statusDiv = document.createElement('div');
+        statusDiv.id = 'offline-status';
+        statusDiv.style.cssText = `
+          position: fixed;
+          bottom: 20px;
+          left: 20px;
+          background: ${navigator.onLine ? '#4CAF50' : '#f44336'};
+          color: white;
+          padding: 8px 16px;
+          border-radius: 20px;
+          font-size: 14px;
+          z-index: 9999;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        `;
+        statusDiv.innerHTML = navigator.onLine ? 
+          '<i class="fa-solid fa-wifi"></i> Online' : 
+          '<i class="fa-solid fa-wifi-slash"></i> Offline (Data will save when online)';
+        
+        const oldStatus = document.getElementById('offline-status');
+        if (oldStatus) oldStatus.remove();
+        document.body.appendChild(statusDiv);
+        
+        setTimeout(() => {
+          if (statusDiv.parentNode) statusDiv.remove();
+        }, 3000);
+      }
+
+      window.addEventListener('online', updateOnlineStatus);
+      window.addEventListener('offline', updateOnlineStatus);
+      setTimeout(updateOnlineStatus, 1000);
+
+      console.log("🚀 Team signup page ready with mobile support!");
+    });
+  </script>
+</body>
+</html>
